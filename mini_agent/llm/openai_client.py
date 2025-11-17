@@ -68,7 +68,7 @@ class OpenAIClient(LLMClientBase):
             # Enable reasoning_split to separate thinking content
             "extra_body": {"reasoning_split": True},
         }
-
+        # NOTE：将工具转换为openai的格式
         if tools:
             params["tools"] = self._convert_tools(tools)
 
@@ -103,6 +103,7 @@ class OpenAIClient(LLMClientBase):
                             },
                         }
                     )
+            # NOTE：本文构建的工具都继承自tools.base，构建的方式也很简单，可用看出来，提示词的转换还是很简单的
             elif hasattr(tool, "to_openai_schema"):
                 # Tool object with to_openai_schema method
                 result.append(tool.to_openai_schema())
@@ -121,7 +122,7 @@ class OpenAIClient(LLMClientBase):
             Note: OpenAI includes system message in the messages array
         """
         api_messages = []
-
+        # NOTE：将提示词转换为openai的格式
         for msg in messages:
             if msg.role == "system":
                 # OpenAI includes system message in messages array
@@ -140,6 +141,7 @@ class OpenAIClient(LLMClientBase):
                 if msg.content:
                     assistant_msg["content"] = msg.content
 
+                # NOTE：好好好，工具调用也写入提示词中
                 # Add tool calls if present
                 if msg.tool_calls:
                     tool_calls_list = []
@@ -243,7 +245,7 @@ class OpenAIClient(LLMClientBase):
             tool_calls=tool_calls if tool_calls else None,
             finish_reason="stop",  # OpenAI doesn't provide finish_reason in the message
         )
-
+    # NOTE：openai的转换格式，将本文定义的格式转换为openai的格式，我们也可以学习
     async def generate(
         self,
         messages: list[Message],
@@ -258,9 +260,11 @@ class OpenAIClient(LLMClientBase):
         Returns:
             LLMResponse containing the generated content
         """
+        # NOTE：这儿tools保持原样
         # Prepare request
         request_params = self._prepare_request(messages, tools)
 
+        # NOTE: 这个重试机制的封装感觉不错欸
         # Make API request with retry logic
         if self.retry_config.enabled:
             # Apply retry logic

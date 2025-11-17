@@ -118,6 +118,7 @@ class Config(BaseModel):
             system_prompt_path=data.get("system_prompt_path", "system_prompt.md"),
         )
 
+        # NOTE：使用config yaml里定义的工具，需要注意一下这儿的mcp和skill
         # Parse tools configuration
         tools_data = data.get("tools", {})
         tools_config = ToolsConfig(

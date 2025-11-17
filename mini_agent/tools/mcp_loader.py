@@ -11,6 +11,7 @@ from mcp.client.stdio import stdio_client
 from .base import Tool, ToolResult
 
 
+# NOTE：这儿对MCP工具做了一层封装，使其满足本文的openai的tool组织形式
 class MCPTool(Tool):
     """Wrapper for MCP tools."""
 

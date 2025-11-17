@@ -264,7 +264,9 @@ Requirements:
 
         step = 0
 
+        # NOTE：循环执行
         while step < self.max_steps:
+            # NOTE: 超过上下文长度限制就会对历史信息进行总结，理论上我们也需要一个，但是为了提速，应该在后台执行
             # Check and summarize message history to prevent context overflow
             await self._summarize_messages()
 
@@ -278,6 +280,7 @@ Requirements:
             print(f"{Colors.DIM}│{Colors.RESET} {step_text}{' ' * padding}{Colors.DIM}│{Colors.RESET}")
             print(f"{Colors.DIM}╰{'─' * BOX_WIDTH}╯{Colors.RESET}")
 
+            # NOTE：这里获取到的是tool的对象实体
             # Get tool list for LLM call
             tool_list = list(self.tools.values())
 

@@ -94,6 +94,7 @@ class LLMClient:
         """Set retry callback."""
         self._client.retry_callback = value
 
+    # NOTE：可用看出来，tool是直接作为工具列表传递进去的，那么工具就应该符合openai的输入定义
     async def generate(
         self,
         messages: list[Message],

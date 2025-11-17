@@ -91,6 +91,7 @@ You have record_note and recall_notes tools. Use them to:
         # Load MCP tools (if configured)
         try:
             mcp_tools = await load_mcp_tools_async(config_path="mini_agent/config/mcp.json")
+            # NOTE：可用发现，mcp也是以工具的形式组织起来的，那么mcp也就需要符合tools.base里的tool注册形式
             if mcp_tools:
                 tools.extend(mcp_tools)
                 print(f"✓ Loaded {len(mcp_tools)} MCP tools")

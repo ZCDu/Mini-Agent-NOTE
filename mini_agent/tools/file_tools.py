@@ -71,6 +71,7 @@ class ReadTool(Tool):
         """
         self.workspace_dir = Path(workspace_dir).absolute()
 
+    # NOTE：这个修饰器真好用呀，将一个方法变成变量一样进行调用
     @property
     def name(self) -> str:
         return "read_file"
@@ -84,6 +85,7 @@ class ReadTool(Tool):
             "You can call this tool multiple times in parallel to read different files simultaneously."
         )
 
+    # NOTE：这个长得怎么这么像function call，和其中的properties一模一样
     @property
     def parameters(self) -> dict[str, Any]:
         return {
@@ -105,6 +107,7 @@ class ReadTool(Tool):
             "required": ["path"],
         }
 
+    # NOTE：读取工具直接做了长度的限制，不错不错
     async def execute(self, path: str, offset: int | None = None, limit: int | None = None) -> ToolResult:
         """Execute read file."""
         try:

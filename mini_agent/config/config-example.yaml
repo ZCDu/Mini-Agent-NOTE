@@ -38,7 +38,7 @@ workspace_dir: "./workspace"  # Working directory
 system_prompt_path: "system_prompt.md"  # System prompt file (same config directory)
 
 # ===== Tools Configuration =====
-tools:
+tools: # NOTE：这个工具支持的写法可用学习，既有本地预设工具，也有skill，还有mcp！
   # Basic tool switches
   enable_file_tools: true  # File read/write/edit tools (ReadTool, WriteTool, EditTool)
   enable_bash: true        # Bash command execution tool
